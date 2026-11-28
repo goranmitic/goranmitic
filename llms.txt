@@ -1,0 +1,39 @@
+# Goran Mitić
+
+> Goran Mitić is a web and product builder based in Belgrade, Serbia, with 25+ years on the web. He takes client projects from idea to launch on his own: UX/UI design, front-end and e-commerce development, technical SEO and GEO (visibility in AI search), and AI automation. One person, no handoffs. He is available for new client projects; contact: goran.mitic@gmail.com.
+
+## Services
+
+- Design: UX and UI in Figma, from wireframe to a reusable design system.
+- Build: React and Next.js front-ends, Shopify and Magento stores, WordPress sites.
+- Get found: technical SEO, programmatic SEO and GEO (Generative Engine Optimization).
+- Automate: AI workflows with Claude, Make, RAG and MCP.
+
+## Selected work
+
+- [Apoteka24.com](https://apoteka24.com): pharmacy directory for Serbia. Migrated a 250-pharmacy WordPress site and imported every pharmacy in the country (4,000+ pages). Daily visits grew from 25 to 300+ within 2 weeks of relaunch. Stack: Next.js, React, WordPress, programmatic SEO.
+- [Geno](https://geno.spot): his own AI image SaaS, launched 2026. Image-to-prompt, prompt-to-image, editor, gallery, MCP server and payments. Designed and built end to end. 30+ users in the first weeks.
+- [Wooolen.com](https://wooolen.com): e-commerce migration from WordPress to Next.js with SEO, GEO and performance improvements.
+- [Atomski AI assessment quiz](https://atomski.com): AI quiz for an automation agency that scores and segments every lead automatically. Stack: Next.js, Payload CMS, Vercel, Make.
+- Weinclub.ch: Magento wine shop UI with 1,500+ wines, for Wine & Gourmet Digital AG, Zurich.
+- Field-service apps: field-worker and asset-management apps, with live trainings for 200+ users.
+
+## Background
+
+- 2026 - present: Founder, Geno (Belgrade/Velenje)
+- 2024-2025: Presales engineer, Globema, Google Maps partner (Belgrade/Warsaw)
+- 2018-2024: Front-end developer, Wine & Gourmet Digital AG (Zurich)
+- 2013-2018: Front-end developer & web designer, Business Outsourcing Services (Belgrade/Oslo)
+- 2013 - present: Founder, Atomski, Web & AI studio (Belgrade)
+- Clients include Fiat, Babolat, Visma, Demilec USA and Pierre Arreda.
+- Make Advanced certified. Featured author, Web Designer Magazine (UK).
+- Languages: Serbian/Croatian (native), English, Slovenian (basic).
+
+## Links
+
+- [Website](https://goranmitic.com/)
+- [CV (PDF)](https://goranmitic.com/goran-mitic-cv.pdf)
+- [LinkedIn](https://www.linkedin.com/in/goranmitic)
+- [GitHub](https://github.com/goranmitic)
+- [Atomski studio](https://atomski.com)
+- [Geno](https://geno.spot)

@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+.claude/
+
+# CV contains personal phone numbers - deployed to hosting, not kept in git
+goran-mitic-cv.pdf

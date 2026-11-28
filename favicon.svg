@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="8" y="8" width="54" height="54" fill="#1a1a1a"/>
+  <rect x="3" y="3" width="53" height="53" fill="#ffe66d" stroke="#1a1a1a" stroke-width="4"/>
+  <text x="29.5" y="41" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace" font-weight="700" font-size="29" letter-spacing="-2" fill="#1a1a1a">G_</text>
+</svg>

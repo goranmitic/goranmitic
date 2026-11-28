@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 - Page not found | Goran Mitić</title>
+  <!-- Work in progress: animated water-polo 404. To use it, rename it to 404.html. -->
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#ffe66d" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <style>
+    :root { --ink: #1a1a1a; --paper: #fdf2e9; --yellow: #ffe66d; --pink: #ff6b6b; --green: #4ecdc4; --blue: #45b7d1; --skin: #f7c08a; }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100dvh; display: grid; place-items: center; padding: 24px;
+      background: var(--yellow); color: var(--ink);
+      font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    }
+    .box { width: min(820px, 100%); background: #fff; border: 2px solid var(--ink); border-radius: 4px; box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
+    .bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 2px solid var(--ink); background: var(--pink); font-size: 14px; font-weight: 700; }
+    .bar i { width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 50%; background: #fff; }
+    .bar span { margin-left: auto; }
+    .scene { display: block; width: 100%; height: auto; background: var(--paper); border-bottom: 2px solid var(--ink); }
+    .body { padding: 28px 32px 32px; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "big copy" "cta copy"; gap: 8px 40px; align-items: start; }
+    .body h1 { grid-area: big; }
+    .body .copy { grid-area: copy; padding-top: 10px; }
+    .body .cta { grid-area: cta; }
+    h1 { font-size: clamp(64px, 14vw, 112px); line-height: 1; letter-spacing: -.06em; }
+    h2 { font-size: clamp(20px, 3vw, 28px); letter-spacing: -.02em; line-height: 1.2; }
+    p { margin-top: 8px; font-size: 16px; line-height: 1.6; }
+    a.btn {
+      display: inline-block; margin-top: 20px; padding: 12px 20px; color: inherit; text-decoration: none;
+      background: var(--green); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 4px 4px 0 var(--ink);
+      font-weight: 700; transition: transform .12s, box-shadow .12s;
+    }
+    a.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    a.btn:active { transform: translate(4px, 4px); box-shadow: none; }
+    :focus-visible { outline: 3px solid #a388ee; outline-offset: 3px; }
+    @media (max-width: 600px) {
+      body { padding: 16px; }
+      .body { grid-template-columns: 1fr; grid-template-areas: "big" "copy" "cta"; gap: 4px; padding: 22px 20px 24px; }
+      .body .copy { padding-top: 0; }
+      .body .cta a.btn { display: block; text-align: center; }
+    }
+
+    /* ---------- animation ---------- */
+    .scene * { transform-box: view-box; }
+    .water   { animation: wave 3s linear infinite; }
+    .water-b { animation: wave 4.5s linear infinite reverse; }
+    @keyframes wave { from { transform: translateX(0); } to { transform: translateX(-100px); } }
+
+    .player  { animation: bob 2.2s ease-in-out infinite alternate; }
+    .goal    { animation: bob 2.8s ease-in-out infinite alternate-reverse; }
+    .floats  { animation: bob-s 1.8s ease-in-out infinite alternate; }
+    @keyframes bob   { from { transform: translateY(0); } to { transform: translateY(7px); } }
+    @keyframes bob-s { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
+
+    .ripple  { transform-origin: 300px 232px; animation: ripple 2.2s ease-out infinite; }
+    .ripple.r2 { animation-delay: 1.1s; }
+    @keyframes ripple { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.45); opacity: 0; } }
+
+    /* eggbeater legs + sculling arm */
+    .leg-l { transform-origin: 282px 340px; animation: kick 0.9s ease-in-out infinite alternate; }
+    .leg-r { transform-origin: 318px 340px; animation: kick 0.9s ease-in-out infinite alternate-reverse; }
+    @keyframes kick { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+    .scull { transform-origin: 240px 214px; animation: scull 1.1s ease-in-out infinite alternate; }
+    @keyframes scull { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+
+    /* the throw: 4.8s loop */
+    .arm { transform-origin: 365px 214px; animation: arm 4.8s ease-in-out infinite; }
+    @keyframes arm {
+      0%, 28% { transform: rotate(0); }
+      44%     { transform: rotate(-30deg); }
+      50%     { transform: rotate(18deg); animation-timing-function: ease-out; }
+      64%, 100% { transform: rotate(0); }
+    }
+    .hand-ball { animation: hand-ball 4.8s step-end infinite; }
+    @keyframes hand-ball { 0% { opacity: 1; } 50% { opacity: 0; } 94% { opacity: 1; } }
+
+    .fly-x { animation: fly-x 4.8s linear infinite; }
+    .fly-y { animation: fly-y 4.8s infinite; }
+    .fly-ball { transform-box: fill-box; transform-origin: center; animation: spin 4.8s linear infinite; }
+    .fly-x > g { animation: fly-show 4.8s step-end infinite; }
+    @keyframes fly-x    { 0%, 50% { transform: translateX(0); } 86%, 100% { transform: translateX(420px); } }
+    @keyframes fly-y    {
+      0%, 50% { transform: translateY(0); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+      67%     { transform: translateY(-58px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+      86%, 100% { transform: translateY(-36px); }
+    }
+    @keyframes fly-show { 0% { opacity: 0; } 50% { opacity: 1; } 86% { opacity: 0; } }
+    @keyframes spin { 0%, 50% { transform: rotate(0); } 86%, 100% { transform: rotate(540deg); } }
+
+    .drop { animation: drop 1.6s ease-in infinite; }
+    .drop.d2 { animation-delay: .5s; } .drop.d3 { animation-delay: 1s; }
+    @keyframes drop { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-26px); opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scene *, a.btn { animation: none !important; transition: none !important; }
+      .fly-x > g, .ripple, .drop { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="bar"><i></i><i></i><i></i><span>pool.log</span></div>
+
+    <svg class="scene" viewBox="0 0 800 400" role="img" aria-labelledby="scene-title">
+      <title id="scene-title">A water polo player, seen from behind with number 404 on his swim trunks, throws the ball over the goal and misses.</title>
+      <defs>
+        <pattern id="net" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="14" height="14" fill="#fff" />
+          <path d="M0 0H14M0 0V14" stroke="#1a1a1a" stroke-width="1.5" />
+        </pattern>
+        <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+          <circle cx="3" cy="3" r="1.6" fill="#1a1a1a" opacity=".18" />
+        </pattern>
+      </defs>
+
+      <!-- backdrop -->
+      <rect width="800" height="400" fill="url(#dots)" />
+      <text x="40" y="56" font-size="15" font-weight="700" fill="#1a1a1a" opacity=".55">GAME: 404 · BALL: OUT</text>
+
+      <!-- floating goal, top right, 4:3 -->
+      <g class="goal">
+        <rect x="558" y="90" width="212" height="170" fill="url(#net)" stroke="#1a1a1a" stroke-width="4" />
+        <rect x="544" y="80" width="240" height="14" fill="#fff" stroke="#1a1a1a" stroke-width="4" />
+        <rect x="544" y="80" width="14" height="180" fill="#fff" stroke="#1a1a1a" stroke-width="4" />
+        <rect x="770" y="80" width="14" height="180" fill="#fff" stroke="#1a1a1a" stroke-width="4" />
+        <path d="M562 87H576M590 87H604M618 87H632M646 87H660M674 87H688M702 87H716M730 87H744M758 87H766" stroke="#ff6b6b" stroke-width="6" />
+      </g>
+
+      <!-- red-and-white rope, from the left edge to the goal, behind the player -->
+      <g class="floats">
+        <path d="M-10 232 H548" stroke="#1a1a1a" stroke-width="4" />
+        <g stroke="#1a1a1a" stroke-width="3"><circle cx="-6" cy="232" r="9" fill="#ff6b6b" /><circle cx="14" cy="232" r="9" fill="#fff" /><circle cx="34" cy="232" r="9" fill="#ff6b6b" /><circle cx="54" cy="232" r="9" fill="#fff" /><circle cx="74" cy="232" r="9" fill="#ff6b6b" /><circle cx="94" cy="232" r="9" fill="#fff" /><circle cx="114" cy="232" r="9" fill="#ff6b6b" /><circle cx="134" cy="232" r="9" fill="#fff" /><circle cx="154" cy="232" r="9" fill="#ff6b6b" /><circle cx="174" cy="232" r="9" fill="#fff" /><circle cx="194" cy="232" r="9" fill="#ff6b6b" /><circle cx="214" cy="232" r="9" fill="#fff" /><circle cx="234" cy="232" r="9" fill="#ff6b6b" /><circle cx="254" cy="232" r="9" fill="#fff" /><circle cx="274" cy="232" r="9" fill="#ff6b6b" /><circle cx="294" cy="232" r="9" fill="#fff" /><circle cx="314" cy="232" r="9" fill="#ff6b6b" /><circle cx="334" cy="232" r="9" fill="#fff" /><circle cx="354" cy="232" r="9" fill="#ff6b6b" /><circle cx="374" cy="232" r="9" fill="#fff" /><circle cx="394" cy="232" r="9" fill="#ff6b6b" /><circle cx="414" cy="232" r="9" fill="#fff" /><circle cx="434" cy="232" r="9" fill="#ff6b6b" /><circle cx="454" cy="232" r="9" fill="#fff" /><circle cx="474" cy="232" r="9" fill="#ff6b6b" /><circle cx="494" cy="232" r="9" fill="#fff" /><circle cx="514" cy="232" r="9" fill="#ff6b6b" /><circle cx="534" cy="232" r="9" fill="#fff" /></g>
+      </g>
+
+      <!-- back water layer -->
+      <g class="water-b">
+        <path d="M-100 226 q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V400 H-100 Z" fill="#45b7d1" fill-opacity=".22" />
+      </g>
+
+      <!-- player, seen from behind, facing the goal -->
+      <g class="player">
+        <ellipse class="ripple" cx="300" cy="232" rx="120" ry="16" fill="none" stroke="#1a1a1a" stroke-width="3" />
+        <ellipse class="ripple r2" cx="300" cy="232" rx="120" ry="16" fill="none" stroke="#1a1a1a" stroke-width="3" />
+
+        <!-- sculling left arm -->
+        <g class="scull">
+          <path d="M240 214 L176 262" stroke="#1a1a1a" stroke-width="30" stroke-linecap="round" />
+          <path d="M240 214 L176 262" stroke="#f7c08a" stroke-width="20" stroke-linecap="round" />
+        </g>
+
+        <!-- eggbeater legs, bowed out like an O -->
+        <g class="leg-l">
+          <path d="M282 340 Q224 354 238 374 Q250 388 290 386" fill="none" stroke="#1a1a1a" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M282 340 Q224 354 238 374 Q250 388 290 386" fill="none" stroke="#f7c08a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g class="leg-r">
+          <path d="M318 340 Q376 354 362 374 Q350 388 310 386" fill="none" stroke="#1a1a1a" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M318 340 Q376 354 362 374 Q350 388 310 386" fill="none" stroke="#f7c08a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <!-- back -->
+        <path d="M232 206 Q300 186 368 206 L362 302 Q300 316 238 302 Z" fill="#f7c08a" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round" />
+        <path d="M300 210 Q296 256 300 298" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M258 228 Q270 244 284 236 M342 228 Q330 244 316 236" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" />
+
+        <!-- swim briefs with the number: wide at the waist, tapering to the legs -->
+        <path d="M234 290 Q300 306 366 290 L360 312 Q340 330 318 350 Q300 358 282 350 Q260 330 240 312 Z" fill="#ff6b6b" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round" />
+        <text x="300" y="326" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" stroke="#1a1a1a" stroke-width="5" paint-order="stroke" letter-spacing="-1">404</text>
+
+        <!-- neck + head from behind, plain cap -->
+        <rect x="284" y="178" width="32" height="26" fill="#f7c08a" stroke="#1a1a1a" stroke-width="4" />
+        <circle cx="300" cy="150" r="42" fill="#f7c08a" stroke="#1a1a1a" stroke-width="4" />
+        <path d="M262 174 A42 42 0 1 1 338 174 Q300 190 262 174 Z" fill="#ff6b6b" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round" />
+        <path d="M300 110 V181" stroke="#1a1a1a" stroke-width="2.5" />
+        <circle cx="259" cy="160" r="12" fill="#ff6b6b" stroke="#1a1a1a" stroke-width="4" />
+        <circle cx="341" cy="160" r="12" fill="#ff6b6b" stroke="#1a1a1a" stroke-width="4" />
+
+        <!-- throwing arm + ball -->
+        <g class="arm">
+          <path d="M365 214 L392 80" stroke="#1a1a1a" stroke-width="32" stroke-linecap="round" />
+          <path d="M365 214 L392 80" stroke="#f7c08a" stroke-width="22" stroke-linecap="round" />
+          <g class="hand-ball">
+            <circle cx="395" cy="61" r="24" fill="#ffe66d" stroke="#1a1a1a" stroke-width="4" />
+            <path d="M373 55 Q395 66 417 55 M378 75 Q395 61 412 75 M395 37 V85" fill="none" stroke="#1a1a1a" stroke-width="3" />
+          </g>
+        </g>
+
+        <!-- splash drops -->
+        <circle class="drop" cx="180" cy="228" r="4" fill="#45b7d1" stroke="#1a1a1a" stroke-width="2" />
+        <circle class="drop d2" cx="410" cy="226" r="3.5" fill="#45b7d1" stroke="#1a1a1a" stroke-width="2" />
+        <circle class="drop d3" cx="214" cy="224" r="3" fill="#45b7d1" stroke="#1a1a1a" stroke-width="2" />
+      </g>
+
+      <!-- front water: see-through -->
+      <g class="water">
+        <path d="M-100 232 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V400 H-100 Z" fill="#45b7d1" fill-opacity=".36" stroke="#1a1a1a" stroke-width="4" />
+      </g>
+      <path d="M40 300 q20 -6 40 0 M120 350 q20 -6 40 0 M470 320 q20 -6 40 0 M560 370 q20 -6 40 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7" />
+
+      <!-- the ball in flight: starts where the hand is at the end of the throw -->
+      <g class="fly-x">
+        <g>
+          <g class="fly-y">
+            <g class="fly-ball">
+              <circle cx="441" cy="79" r="24" fill="#ffe66d" stroke="#1a1a1a" stroke-width="4" />
+              <path d="M419 73 Q441 84 463 73 M424 93 Q441 79 458 93 M441 55 V103" fill="none" stroke="#1a1a1a" stroke-width="3" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <div class="body">
+      <h1>404_</h1>
+      <div class="copy">
+        <h2>Over the goal. Out of the pool.</h2>
+        <p>This page doesn't exist - the ball went wide. Swim back and try again.</p>
+      </div>
+      <div class="cta"><a class="btn" href="/">← Back to goranmitic.com</a></div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* TEAM */
+Design, code and copy: Goran Mitić
+Contact: goran.mitic@gmail.com
+From: Belgrade, Serbia
+LinkedIn: https://www.linkedin.com/in/goranmitic
+GitHub: https://github.com/goranmitic
+
+/* SITE */
+Last update: 2026/11/29
+Language: English
+Standards: HTML5, CSS3
+Font: IBM Plex Mono
+Style: neo-brutalism
