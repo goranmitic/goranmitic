@@ -15,18 +15,23 @@ RedirectMatch 404 /\._
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Force HTTPS
-  RewriteCond %{HTTPS} off
-  RewriteCond %{HTTP:X-Forwarded-Proto} !https
-  RewriteRule ^ https://goranmitic.com%{REQUEST_URI} [L,R=301]
+  # This folder is public_html/goranmitic.com/html/ and the parent .htaccess maps the
+  # domain into it, so %{REQUEST_URI} contains "/goranmitic.com/html/". Always build
+  # redirect targets from $1 (the path relative to this folder), never from REQUEST_URI.
 
-  # Force non-www
-  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+  # One canonical origin: https://goranmitic.com (no www, no http)
+  RewriteCond %{REQUEST_URI} !/\.well-known/
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} !^goranmitic\.com$ [NC]
+  RewriteRule ^(.*)$ https://goranmitic.com/$1 [R=301,L]
+
+  # Someone opened the internal folder path directly: /goranmitic.com/html/... -> /...
+  RewriteCond %{THE_REQUEST} \s/+goranmitic\.com/html(/\S*)?\s [NC]
+  RewriteRule ^(.*)$ https://goranmitic.com/$1 [R=301,L]
 
   # /index.html -> / (one canonical URL)
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
-  RewriteRule ^index\.html$ / [L,R=301]
+  RewriteRule ^index\.html$ https://goranmitic.com/ [R=301,L]
 </IfModule>
 
 # Correct types and charset
@@ -59,7 +64,7 @@ AddType font/woff2 .woff2
 
 # Security headers
 <IfModule mod_headers.c>
-  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -67,7 +72,7 @@ AddType font/woff2 .woff2
   Header always set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
 
   # Separate /demo/ folder on the hosting: reachable, but kept out of search results
-  <If "%{REQUEST_URI} =~ m#^/demo(/|$)#">
+  <If "%{THE_REQUEST} =~ m#\s/demo(/|\s|\?)#">
     Header set X-Robots-Tag "noindex, nofollow"
   </If>
 
